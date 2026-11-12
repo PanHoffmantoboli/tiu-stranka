@@ -22,8 +22,8 @@
             padding: 20px; 
             width:550px;
             margin:30px auto;
-            background-color: green;
-            text-align: center;
+            background-color: green; 
+            text-align: center; 
         }
     </style>
 </head>
@@ -46,9 +46,24 @@
         </ul>
 
         <p>Viac je na <a href="https://sk.wikipedia.org/wiki/Prezident">Wikipédii</a>.</p>
+
+        <button>Ak Chceš vidieť prezidentské Kúzlo, klikni sem</button>
+
       <div class="volnic">
         <img src="https://api.sportnet.online/v1/ppo/futbalsfz.sk/users/5e14d8c97ad8b85a6baf15ea/formal-photo/57a6cfe3-78a8-45ff-b3b1-e6699e06e5c5" alt="volnic_prezident">
-    </div>
+      </div>
 
+    <script>
+        const tlacidlo = document.querySelector("button");
+        const stranka = document.querySelector("body");
+
+        tlacidlo.addEventListener("click", function() {
+            if (stranka.style.backgroundColor === "lightgreen") {
+                stranka.style.backgroundColor = "lightblue";
+            } else {
+                stranka.style.backgroundColor = "lightgreen";
+            }
+        });
+    </script>
 </body>
 </html>
