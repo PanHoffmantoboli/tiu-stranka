@@ -49,6 +49,10 @@
 
         <button>Ak Chceš vidieť prezidentské Kúzlo, klikni sem</button>
 
+        
+        <button id="hlas-tlacidlo">Daj hlas prezidentovi</button>
+        <p id="stav-hlasov">Počet hlasov: 0</p>
+
       <div class="volnic">
         <img src="https://api.sportnet.online/v1/ppo/futbalsfz.sk/users/5e14d8c97ad8b85a6baf15ea/formal-photo/57a6cfe3-78a8-45ff-b3b1-e6699e06e5c5" alt="volnic_prezident">
       </div>
@@ -62,6 +66,22 @@
                 stranka.style.backgroundColor = "lightblue";
             } else {
                 stranka.style.backgroundColor = "lightgreen";
+            }
+        });
+
+        
+        let hlasy = 0;
+        const hlasTlacidlo = document.querySelector("#hlas-tlacidlo");
+        const stavHlasov = document.querySelector("#stav-hlasov");
+        const ramik = document.querySelector(".volnic");
+
+        hlasTlacidlo.addEventListener("click", function() {
+            hlasy = hlasy + 1;
+            stavHlasov.textContent = "Počet hlasov: " + hlasy;
+
+            if (hlasy >= 5) {
+                stavHlasov.textContent = "Počet hlasov: " + hlasy + " - Volnič je pri peniazoch, budú peniaze pre paničku";
+                ramik.style.backgroundColor = "gold";
             }
         });
     </script>
