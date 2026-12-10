@@ -53,6 +53,11 @@
         <button id="hlas-tlacidlo">Daj hlas prezidentovi</button>
         <p id="stav-hlasov">Počet hlasov: 0</p>
 
+        <p>Tipni si, koľko stíhačiek kúpil prezident pre Príbovce (1 – 10):</p>
+        <input type="number" id="tip-stihacky" placeholder="Zadaj počet">
+        <button id="odpoved-tlacidlo">Overiť tip</button>
+        <p id="odpoved-prezidenta"></p>
+
       <div class="volnic">
         <img src="https://api.sportnet.online/v1/ppo/futbalsfz.sk/users/5e14d8c97ad8b85a6baf15ea/formal-photo/57a6cfe3-78a8-45ff-b3b1-e6699e06e5c5" alt="volnic_prezident">
       </div>
@@ -82,6 +87,25 @@
             if (hlasy >= 5) {
                 stavHlasov.textContent = "Počet hlasov: " + hlasy + " - Volnič je pri peniazoch, budú peniaze pre paničku";
                 ramik.style.backgroundColor = "gold";
+            }
+        });
+
+        const spravnyPocet = Math.floor(Math.random() * 10) + 1;
+        const tipInput = document.querySelector("#tip-stihacky");
+        const odpovedTlacidlo = document.querySelector("#odpoved-tlacidlo");
+        const odpovedPrezidenta = document.querySelector("#odpoved-prezidenta");
+
+        odpovedTlacidlo.addEventListener("click", function() {
+            const tip = Number(tipInput.value);
+
+            if (tipInput.value === "") {
+                odpovedPrezidenta.textContent = "Prezident hovorí: Najprv napíš nejaké číslo!";
+            } else if (tip < spravnyPocet) {
+                odpovedPrezidenta.textContent = "Prezident hovorí: Málo! Kúpil ich viac.";
+            } else if (tip > spravnyPocet) {
+                odpovedPrezidenta.textContent = "Prezident hovorí: Veľa! Až toľko rozpočtu Príbovce nemajú, menej.";
+            } else {
+                odpovedPrezidenta.textContent = "Prezident hovorí: Presne tak! Trefa!";
             }
         });
     </script>
