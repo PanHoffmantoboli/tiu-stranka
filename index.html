@@ -58,6 +58,13 @@
         <button id="odpoved-tlacidlo">Overiť tip</button>
         <p id="odpoved-prezidenta"></p>
 
+        <input type="number" id="pocet-kociek" value="5" min="1">
+        <span>kociek pre rozpočet Príboviec</span>
+        <button id="hod-tlacidlo">Hoď</button>
+        <p id="hodene-kocky" style="font-size: 48px; font-weight: bold;"></p>
+        <p id="spolu-kocky"></p>
+        <p id="sestky-kocky"></p>
+
       <div class="volnic">
         <img src="https://api.sportnet.online/v1/ppo/futbalsfz.sk/users/5e14d8c97ad8b85a6baf15ea/formal-photo/57a6cfe3-78a8-45ff-b3b1-e6699e06e5c5" alt="volnic_prezident">
       </div>
@@ -107,6 +114,32 @@
             } else {
                 odpovedPrezidenta.textContent = "Prezident hovorí: Presne tak! Trefa!";
             }
+        });
+
+        const pocetKociekInput = document.querySelector("#pocet-kociek");
+        const hodTlacidlo = document.querySelector("#hod-tlacidlo");
+        const hodeneKocky = document.querySelector("#hodene-kocky");
+        const spoluKocky = document.querySelector("#spolu-kocky");
+        const sestkyKocky = document.querySelector("#sestky-kocky");
+
+        hodTlacidlo.addEventListener("click", function() {
+            const pocet = Number(pocetKociekInput.value);
+            let vysledok = "";
+            let spolu = 0;
+            let sestky = 0;
+
+            for (let i = 0; i < pocet; i++) {
+                const hod = Math.floor(Math.random() * 6) + 1;
+                vysledok = vysledok + hod + " ";
+                spolu = spolu + hod;
+                if (hod === 6) {
+                    sestky = sestky + 1;
+                }
+            }
+
+            hodeneKocky.textContent = vysledok.trim();
+            spoluKocky.textContent = "Spolu (rozpočet Príboviec): " + spolu;
+            sestkyKocky.textContent = "Šestky (stíhačkové hody): " + sestky;
         });
     </script>
 </body>
